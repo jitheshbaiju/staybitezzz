@@ -1,0 +1,43 @@
+from django.urls import path
+
+from .views import (
+    ChatListView,
+    ChatMarkReadView,
+    ChatSendMessageView,
+    ChatStartView,
+    AdminFoodOrderDeleteView,
+    AdminStayBookingDeleteView,
+    FoodDetailView,
+    FoodListCreateView,
+    FoodOrderListCreateView,
+    FoodOrderStatusView,
+    HealthView,
+    StayBookingListCreateView,
+    StayBookingStatusView,
+    StayDetailView,
+    StayListCreateView,
+    UserFeedbackDetailView,
+    UserFeedbackListCreateView,
+    VerifiedHostsListView,
+)
+
+urlpatterns = [
+    path('health/', HealthView.as_view(), name='health'),
+    path('stays/', StayListCreateView.as_view(), name='stay-list-create'),
+    path('stays/<str:code>/', StayDetailView.as_view(), name='stay-detail'),
+    path('foods/', FoodListCreateView.as_view(), name='food-list-create'),
+    path('foods/<str:code>/', FoodDetailView.as_view(), name='food-detail'),
+    path('bookings/', StayBookingListCreateView.as_view(), name='booking-list-create'),
+    path('bookings/<str:code>/status/', StayBookingStatusView.as_view(), name='booking-status'),
+    path('admin/bookings/<str:code>/', AdminStayBookingDeleteView.as_view(), name='admin-booking-delete'),
+    path('orders/', FoodOrderListCreateView.as_view(), name='order-list-create'),
+    path('orders/<str:code>/status/', FoodOrderStatusView.as_view(), name='order-status'),
+    path('admin/orders/<str:code>/', AdminFoodOrderDeleteView.as_view(), name='admin-order-delete'),
+    path('feedback/', UserFeedbackListCreateView.as_view(), name='feedback-list-create'),
+    path('feedback/<int:pk>/', UserFeedbackDetailView.as_view(), name='feedback-detail'),
+    path('hosts/', VerifiedHostsListView.as_view(), name='verified-hosts'),
+    path('chats/', ChatListView.as_view(), name='chat-list'),
+    path('chats/start/', ChatStartView.as_view(), name='chat-start'),
+    path('chats/<str:code>/messages/', ChatSendMessageView.as_view(), name='chat-send-message'),
+    path('chats/<str:code>/read/', ChatMarkReadView.as_view(), name='chat-mark-read'),
+]
